@@ -1,17 +1,19 @@
 #pragma once
 
-#include <QWidget>
+#include "View.h"
 
 namespace Ui {
 class AccountView;
 }
 
-class AccountView : public QWidget {
+class AccountView : public View {
   Q_OBJECT
 
  public:
   explicit AccountView(QWidget* parent = nullptr);
 
  private:
+  void updateView() override;
+
   Ui::AccountView* ui;
 };

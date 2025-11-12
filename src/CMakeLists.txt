@@ -1,22 +1,31 @@
-set(CLIENT_SRC
+set(CLIENT_LOGIC
   main.cpp
   Application.cpp
   Application.h
+  Singleton.h
+  )
+
+set(CLIENT_UI
+  ui/LoginDialog.ui
+  ui/view/LoginView.ui
+  ui/view/AccountView.ui
+
   ui/MainWindow.cpp
   ui/MainWindow.h
   ui/LoginDialog.cpp
   ui/LoginDialog.h
-  ui/LoginView.cpp
-  ui/LoginView.h
-  ui/AccountView.cpp
-  ui/AccountView.h)
 
-set(CLIENT_UI
-  ui/LoginDialog.ui
-  ui/LoginView.ui
-  ui/AccountView.ui)
+  ui/view/View.h
+  ui/view/LoginView.cpp
+  ui/view/LoginView.h
+  ui/view/AccountView.cpp
+  ui/view/AccountView.h
+  
+  ui/model/Model.h
+  ui/model/AccountModel.cpp
+  ui/model/AccountModel.h)
 
-set(EERO_SRC
+set(EERO_API
   api/eero/Request.cpp
   api/eero/Request.h
   api/eero/AuthenticatedRequest.cpp
@@ -26,6 +35,6 @@ set(EERO_SRC
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
-add_executable(eero-client ${CLIENT_SRC} ${CLIENT_UI} ${EERO_SRC})
+add_executable(eero-client ${CLIENT_LOGIC} ${CLIENT_UI} ${EERO_API})
 target_link_libraries(eero-client PRIVATE Qt6::Core Qt6::Widgets Qt6::Network)
 target_include_directories(eero-client PRIVATE ${CMAKE_SOURCE_DIR}/include)

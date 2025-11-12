@@ -3,6 +3,7 @@
 
 #include "ui/LoginDialog.h"
 #include "ui/MainWindow.h"
+#include "ui/model/AccountModel.h"
 
 #include <QSettings>
 #include <QtNetwork/QNetworkAccessManager>
@@ -38,6 +39,7 @@ MainWindow* Application::showMainWindow(bool minimized)
   }
 
   loginCheck();
+  AccountModel::instance()->updateModel("Dylan", "", "");
   return m_mainWindow;
 }
 

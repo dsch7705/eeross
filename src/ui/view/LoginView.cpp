@@ -1,7 +1,7 @@
 #include "LoginView.h"
 #include "ui_LoginView.h"
 
-#include "../Application.h"
+#include "../../Application.h"
 
 LoginView::LoginView(QWidget* parent) : QWidget(parent), ui(new Ui::LoginView)
 {

@@ -1,6 +1,6 @@
 #include "MainWindow.h"
-#include "AccountView.h"
-#include "LoginView.h"
+#include "view/AccountView.h"
+#include "view/LoginView.h"
 
 #include "../Application.h"
 
