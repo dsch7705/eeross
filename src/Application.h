@@ -21,16 +21,18 @@ class Application : public QApplication {
 
   QSharedPointer<QNetworkAccessManager> networkManager() const;
 
-  bool loggedIn() const { return m_loggedIn; }
-  QByteArray userToken() const { return m_userToken; }
+ signals:
+  void loginValid();
+  void loginInvalid();
+  void loginNoConnection();
+  void loginNone();
+
+ public slots:
+  void loginCheck();
 
  private:
   MainWindow* m_mainWindow = nullptr;
   LoginDialog* m_loginDialog = nullptr;
 
   QSharedPointer<QNetworkAccessManager> m_networkManager;
-
-  bool m_loggedIn = false;
-  // eero API user token
-  QByteArray m_userToken;
 };

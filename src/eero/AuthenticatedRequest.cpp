@@ -1,9 +1,12 @@
 #include "AuthenticatedRequest.h"
 #include "../Application.h"
 
+#include <QSettings>
+
 namespace Eero {
 AuthenticatedRequest::AuthenticatedRequest(const QString& path) : Request(path)
 {
-  setRawHeader("X-User-Token", Application::instance()->userToken());
+  QSettings settings;
+  setRawHeader("X-User-Token", settings.value("eero/userToken", "").toByteArray());
 }
 }  // namespace Eero

@@ -1,4 +1,6 @@
 #include "Application.h"
+#include "eero/AccountRequest.h"
+
 #include "ui/LoginDialog.h"
 #include "ui/MainWindow.h"
 
@@ -15,9 +17,6 @@ Application* Application::instance()
 Application::Application(int argc, char** argv) : QApplication(argc, argv)
 {
   m_networkManager = QSharedPointer<QNetworkAccessManager>::create();
-
-  QSettings settings;
-  m_userToken = settings.value("api/userToken", "").toByteArray();
 }
 
 MainWindow* Application::showMainWindow(bool minimized)
@@ -38,6 +37,7 @@ MainWindow* Application::showMainWindow(bool minimized)
     }
   }
 
+  loginCheck();
   return m_mainWindow;
 }
 
@@ -69,4 +69,31 @@ LoginDialog* Application::showLoginDialog(bool minimized)
 QSharedPointer<QNetworkAccessManager> Application::networkManager() const
 {
   return m_networkManager;
+}
+
+void Application::loginCheck()
+{
+  QSettings settings;
+  QByteArray userToken = settings.value("eero/userToken", "").toByteArray();
+  if (userToken.isEmpty()) {
+    emit loginNone();
+    return;
+  }
+
+  Eero::AccountRequest req;
+  QNetworkReply* reply = m_networkManager->get(req);
+
+  connect(reply, &QNetworkReply::finished, [reply, this]() {
+    if (reply->error() == QNetworkReply::NoError) {
+      emit loginValid();
+    }
+    else if (reply->error() == QNetworkReply::AuthenticationRequiredError) {
+      emit loginInvalid();
+    }
+    else {
+      emit loginNoConnection();
+    }
+
+    reply->deleteLater();
+  });
 }
