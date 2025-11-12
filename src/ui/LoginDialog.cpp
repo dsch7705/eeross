@@ -2,7 +2,7 @@
 #include "ui_LoginDialog.h"
 
 #include "../Application.h"
-#include "../eero/AccountRequest.h"
+#include "../api/eero/AccountRequest.h"
 
 #include <QIntValidator>
 #include <QTimer>

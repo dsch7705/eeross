@@ -1,5 +1,4 @@
 #include "AuthenticatedRequest.h"
-#include "../Application.h"
 
 #include <QSettings>
 

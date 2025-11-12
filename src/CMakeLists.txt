@@ -7,20 +7,22 @@ set(CLIENT_SRC
   ui/LoginDialog.cpp
   ui/LoginDialog.h
   ui/LoginView.cpp
-  ui/LoginView.h)
+  ui/LoginView.h
+  ui/AccountView.cpp
+  ui/AccountView.h)
 
 set(CLIENT_UI
-  ui/MainWindow.ui
   ui/LoginDialog.ui
-  ui/LoginView.ui)
+  ui/LoginView.ui
+  ui/AccountView.ui)
 
 set(EERO_SRC
-  eero/Request.cpp
-  eero/Request.h
-  eero/AuthenticatedRequest.cpp
-  eero/AuthenticatedRequest.h
-  eero/LoginRequest.h
-  eero/LoginVerifyRequest.h)
+  api/eero/Request.cpp
+  api/eero/Request.h
+  api/eero/AuthenticatedRequest.cpp
+  api/eero/AuthenticatedRequest.h
+  api/eero/LoginRequest.h
+  api/eero/LoginVerifyRequest.h)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
