@@ -3,6 +3,11 @@ set(CLIENT_LOGIC
   Application.cpp
   Application.h
   Singleton.h
+
+  api/Service.cpp
+  api/Service.h
+  api/AccountService.cpp
+  api/AccountService.h
   )
 
 set(CLIENT_UI
