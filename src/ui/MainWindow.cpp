@@ -1,6 +1,6 @@
 #include "MainWindow.h"
-#include "view/AccountView.h"
 #include "view/LoginView.h"
+#include "view/MainView.h"
 
 #include "../Application.h"
 #include "LoginDialog.h"
@@ -16,9 +16,9 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent)
   m_centralWidget = new QStackedWidget(this);
 
   LoginView* loginView = new LoginView;
-  AccountView* accountView = new AccountView;
+  MainView* mainView = new MainView;
   m_centralWidget->addWidget(loginView);
-  m_centralWidget->addWidget(accountView);
+  m_centralWidget->addWidget(mainView);
 
   setCentralWidget(m_centralWidget);
 

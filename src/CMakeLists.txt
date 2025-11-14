@@ -18,6 +18,8 @@ set(CLIENT_UI
   ui/view/View.h
   ui/view/LoginView.cpp
   ui/view/LoginView.h
+  ui/view/MainView.cpp
+  ui/view/MainView.h
   ui/view/AccountView.cpp
   ui/view/AccountView.h
   

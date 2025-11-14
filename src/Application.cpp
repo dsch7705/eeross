@@ -88,5 +88,6 @@ void Application::updateLoginStatus(LoginStatus status)
   if (m_loginStatus == status)
     return;
 
+  m_loginStatus = status;
   emit loginStatusChanged(status);
 }
