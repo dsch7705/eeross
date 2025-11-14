@@ -15,6 +15,8 @@ class LoginView : public QWidget {
  private slots:
   void onLoginButtonPressed();
 
+  void onLoginStatusChanged(int status);
+
  private:
   Ui::LoginView* ui;
 };

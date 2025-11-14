@@ -3,6 +3,7 @@
 #include "view/LoginView.h"
 
 #include "../Application.h"
+#include "LoginDialog.h"
 
 #include <QStackedWidget>
 #include <QVBoxLayout>
@@ -21,12 +22,26 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent)
 
   setCentralWidget(m_centralWidget);
 
-  connect(Application::instance(), &Application::loginValid, [&]() { this->m_centralWidget->setCurrentIndex(1); });
+  connect(Application::instance(), &Application::loginDialogReady, this, &MainWindow::onLoginDialogReady);
 
-  connect(Application::instance(), &Application::loginInvalid, [&]() { this->m_centralWidget->setCurrentIndex(0); });
+  connect(Application::instance(), &Application::loginStatusChanged, this, &MainWindow::onLoginStatusChanged);
+}
 
-  connect(Application::instance(), &Application::loginNoConnection,
-          [&]() { this->m_centralWidget->setCurrentIndex(0); });
+void MainWindow::onLoginDialogReady()
+{
+  connect(Application::instance()->loginDialog(), &LoginDialog::loginSuccess,
+          [this]() { this->m_centralWidget->setCurrentIndex(1); });
+}
 
-  connect(Application::instance(), &Application::loginNone, [&]() { this->m_centralWidget->setCurrentIndex(0); });
+void MainWindow::onLoginStatusChanged(int status)
+{
+  switch (status) {
+    case Application::LoggedIn:
+      m_centralWidget->setCurrentIndex(1);
+      break;
+    case Application::LoggedOut:
+    default:
+      m_centralWidget->setCurrentIndex(0);
+      break;
+  }
 }

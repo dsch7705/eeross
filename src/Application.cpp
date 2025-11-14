@@ -1,11 +1,13 @@
 #include "Application.h"
-#include "api/eero/AccountRequest.h"
+
+#include "api/AccountService.h"
 
 #include "ui/LoginDialog.h"
 #include "ui/MainWindow.h"
-#include "ui/model/AccountModel.h"
 
+#include <QRegularExpression>
 #include <QSettings>
+#include <QUuid>
 #include <QtNetwork/QNetworkAccessManager>
 #include <QtNetwork/QNetworkReply>
 #include <QtNetwork/QNetworkRequest>
@@ -18,6 +20,17 @@ Application* Application::instance()
 Application::Application(int argc, char** argv) : QApplication(argc, argv)
 {
   m_networkManager = QSharedPointer<QNetworkAccessManager>::create();
+
+  QSettings settings;
+  QString uuid = settings.value("eero/uuid").toString();
+  if (uuid.isEmpty()) {
+    uuid = QUuid::createUuid().toString();
+    uuid.replace(QRegularExpression("[{}]"), "");
+    uuid = uuid.toUpper();
+    settings.setValue("eero/uuid", uuid);
+  }
+
+  AccountService::instance()->sendRequest();
 }
 
 MainWindow* Application::showMainWindow(bool minimized)
@@ -38,8 +51,6 @@ MainWindow* Application::showMainWindow(bool minimized)
     }
   }
 
-  loginCheck();
-  AccountModel::instance()->updateModel("Dylan", "", "");
   return m_mainWindow;
 }
 
@@ -52,11 +63,11 @@ LoginDialog* Application::showLoginDialog(bool minimized)
 
   if (m_loginDialog) {
     m_loginDialog->setWindowState(m_mainWindow->windowState() & ~Qt::WindowMinimized);
-    m_loginDialog->raise();
-    m_loginDialog->activateWindow();
+    m_loginDialog->show();
   }
   else {
     m_loginDialog = new LoginDialog(m_mainWindow);
+    emit loginDialogReady();
     if (minimized) {
       m_loginDialog->showMinimized();
     }
@@ -73,29 +84,10 @@ QSharedPointer<QNetworkAccessManager> Application::networkManager() const
   return m_networkManager;
 }
 
-void Application::loginCheck()
+void Application::updateLoginStatus(LoginStatus status)
 {
-  QSettings settings;
-  QByteArray userToken = settings.value("eero/userToken", "").toByteArray();
-  if (userToken.isEmpty()) {
-    emit loginNone();
+  if (m_loginStatus == status)
     return;
-  }
 
-  Eero::AccountRequest req;
-  QNetworkReply* reply = m_networkManager->get(req);
-
-  connect(reply, &QNetworkReply::finished, [reply, this]() {
-    if (reply->error() == QNetworkReply::NoError) {
-      emit loginValid();
-    }
-    else if (reply->error() == QNetworkReply::AuthenticationRequiredError) {
-      emit loginInvalid();
-    }
-    else {
-      emit loginNoConnection();
-    }
-
-    reply->deleteLater();
-  });
+  emit loginStatusChanged(status);
 }

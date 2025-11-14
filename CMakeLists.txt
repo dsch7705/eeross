@@ -4,5 +4,7 @@ project(eero-client)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
 
+set(ASAN OFF)
+
 find_package(Qt6 REQUIRED COMPONENTS Core Widgets Network)
 add_subdirectory(src)

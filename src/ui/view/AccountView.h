@@ -15,5 +15,9 @@ class AccountView : public View {
  private:
   void updateView() override;
 
+ private slots:
+  void onLogoutPressed();
+
+ private:
   Ui::AccountView* ui;
 };

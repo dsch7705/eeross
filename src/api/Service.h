@@ -1,5 +1,8 @@
 #pragma once
 
+#include "../Singleton.h"
+
+#include <QJsonObject>
 #include <QObject>
 #include <QSharedPointer>
 
@@ -10,17 +13,27 @@ class Service : public QObject {
   Q_OBJECT
 
  public:
-  explicit Service(QObject* parent = nullptr);
+  Service();
 
  public slots:
-  virtual void sendRequest() = 0;
+  void sendRequest();
+
+ signals:
+  void processingDone(bool success);
 
  protected:
   QSharedPointer<QNetworkAccessManager> m_networkManager;
   QNetworkReply* m_reply = nullptr;
+  QJsonObject m_replyJson;
 
   virtual bool processReply_impl() = 0;
+  virtual void sendRequest_impl() = 0;
+
+  QString jsonAbsentOf(const QString& value);
 
  protected slots:
   void processReply();
+
+ private slots:
+  void onProcessingDone();
 };

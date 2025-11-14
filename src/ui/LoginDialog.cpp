@@ -2,7 +2,10 @@
 #include "ui_LoginDialog.h"
 
 #include "../Application.h"
-#include "../api/eero/AccountRequest.h"
+
+#include "../api/LoginService.h"
+#include "../api/LoginVerifyService.h"
+#include "../api/PushDeviceService.h"
 
 #include <QIntValidator>
 #include <QTimer>
@@ -12,10 +15,9 @@
 LoginDialog::LoginDialog(QWidget* parent) : QDialog(parent), ui(new Ui::LoginDialog)
 {
   ui->setupUi(this);
+  ui->errorLabel->setVisible(false);
 
-  ui->passcodeLineEdit->setVisible(false);
-  ui->verifyCodeButton->setVisible(false);
-  ui->separator->setVisible(false);
+  showVerifyUI(false);
 
   QIntValidator* intValidator = new QIntValidator(this);
   ui->passcodeLineEdit->setValidator(intValidator);
@@ -25,14 +27,16 @@ LoginDialog::LoginDialog(QWidget* parent) : QDialog(parent), ui(new Ui::LoginDia
 
   connect(ui->userLineEdit, &QLineEdit::textChanged, this, &LoginDialog::onUserLineEditChanged);
   connect(ui->passcodeLineEdit, &QLineEdit::textChanged, this, &LoginDialog::onPasscodeLineEditChanged);
+
+  connect(LoginService::instance(), &LoginService::processingDone, this, &LoginDialog::showVerifyUI);
+  connect(LoginVerifyService::instance(), &LoginVerifyService::processingDone, this, &LoginDialog::onVerifyDone);
 }
 
 void LoginDialog::sendVerificationCode()
 {
-  // TODO: api request
-  ui->passcodeLineEdit->setVisible(true);
-  ui->verifyCodeButton->setVisible(true);
-  ui->separator->setVisible(true);
+  LoginService* service = LoginService::instance();
+  service->setLogin(ui->userLineEdit->text());
+  service->sendRequest();
 
   ui->sendCodeButton->setText("Resend code");
   ui->sendCodeButton->setEnabled(false);
@@ -46,20 +50,26 @@ void LoginDialog::sendVerificationCode()
 
 void LoginDialog::verifyCode()
 {
-  auto networkManager = Application::instance()->networkManager();
-  Eero::AccountRequest req;
+  LoginVerifyService* service = LoginVerifyService::instance();
+  service->setPasscode(ui->passcodeLineEdit->text());
+  service->sendRequest();
 
-  QNetworkReply* reply = networkManager->get(req);
-  connect(reply, &QNetworkReply::finished, [reply]() {
-    if (reply->error() == QNetworkReply::NoError) {
-      QByteArray response = reply->readAll();
-      qDebug() << response;
-    }
-    else {
-      qDebug() << reply->errorString();
-    }
-    reply->deleteLater();
-  });
+  ui->verifyCodeButton->setEnabled(false);
+  ui->passcodeLineEdit->setEnabled(false);
+}
+
+void LoginDialog::onVerifyDone(bool status)
+{
+  if (status) {
+    hide();
+    PushDeviceService::instance()->sendRequest();
+    emit loginSuccess();
+  }
+  else {
+    ui->errorLabel->setVisible(true);
+    ui->verifyCodeButton->setEnabled(true);
+    ui->passcodeLineEdit->setEnabled(true);
+  }
 }
 
 void LoginDialog::onUserLineEditChanged()
@@ -80,4 +90,11 @@ void LoginDialog::onPasscodeLineEditChanged()
   else {
     ui->verifyCodeButton->setEnabled(true);
   }
+}
+
+void LoginDialog::showVerifyUI(bool status)
+{
+  ui->verifyCodeButton->setVisible(status);
+  ui->passcodeLineEdit->setVisible(status);
+  ui->separator->setVisible(status);
 }

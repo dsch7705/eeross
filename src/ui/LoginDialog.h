@@ -12,20 +12,19 @@ class LoginDialog : public QDialog {
  public:
   explicit LoginDialog(QWidget* parent = nullptr);
 
-  bool wasSuccessful() const { return m_wasSuccessful; }
-
-  QString userToken() const { return m_userToken; }
+ signals:
+  void loginSuccess();
 
  private slots:
+  void showVerifyUI(bool status);
   void sendVerificationCode();
   void verifyCode();
+
+  void onVerifyDone(bool status);
 
   void onUserLineEditChanged();
   void onPasscodeLineEditChanged();
 
  private:
-  bool m_wasSuccessful = false;
-  QString m_userToken;
-
   Ui::LoginDialog* ui;
 };

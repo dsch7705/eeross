@@ -12,4 +12,9 @@ class MainWindow : public QMainWindow {
 
  private:
   QStackedWidget* m_centralWidget;
+
+ private slots:
+  void onLoginDialogReady();
+
+  void onLoginStatusChanged(int status);
 };

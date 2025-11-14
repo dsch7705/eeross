@@ -1,0 +1,16 @@
+#pragma once
+
+#include "Service.h"
+
+class LoginService : public Service, public Singleton<LoginService> {
+  Q_OBJECT
+
+ public:
+  void setLogin(const QString& login);
+
+ private:
+  void sendRequest_impl() override;
+  bool processReply_impl() override;
+
+  QString m_login;
+};
