@@ -29,8 +29,6 @@ Application::Application(int argc, char** argv) : QApplication(argc, argv)
     uuid = uuid.toUpper();
     settings.setValue("eero/uuid", uuid);
   }
-
-  AccountService::instance()->sendRequest();
 }
 
 MainWindow* Application::showMainWindow(bool minimized)
@@ -51,6 +49,7 @@ MainWindow* Application::showMainWindow(bool minimized)
     }
   }
 
+  AccountService::instance()->sendRequest();
   return m_mainWindow;
 }
 

@@ -45,5 +45,5 @@ class Application : public QApplication {
 
   QSharedPointer<QNetworkAccessManager> m_networkManager;
 
-  LoginStatus m_loginStatus;
+  LoginStatus m_loginStatus = LoggedOut;
 };

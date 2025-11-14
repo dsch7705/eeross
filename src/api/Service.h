@@ -19,6 +19,7 @@ class Service : public QObject {
   void sendRequest();
 
  signals:
+  void requestSent();
   void processingDone(bool success);
 
  protected:

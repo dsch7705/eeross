@@ -14,6 +14,8 @@ void Service::sendRequest()
 {
   sendRequest_impl();
 
+  emit requestSent();
+
   connect(m_reply, &QNetworkReply::finished, this, &Service::processReply);
 }
 
