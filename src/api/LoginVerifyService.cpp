@@ -1,7 +1,7 @@
 #include "LoginVerifyService.h"
 #include "AccountService.h"
 
-#include "eero/LoginVerifyRequest.h"
+#include "eero/AuthenticatedRequest.h"
 
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -16,14 +16,12 @@ void LoginVerifyService::setPasscode(const QString& passcode)
 
 void LoginVerifyService::sendRequest_impl()
 {
-  Eero::LoginVerifyRequest req;
-
   QJsonDocument json;
   QJsonObject body;
   body["code"] = m_passcode;
   json.setObject(body);
 
-  m_reply = m_networkManager->post(req, json.toJson());
+  m_reply = m_networkManager->post(Eero::loginVerifyRequest(), json.toJson());
 }
 
 bool LoginVerifyService::processReply_impl()

@@ -1,6 +1,6 @@
 #include "PushDeviceService.h"
 
-#include "eero/PushDeviceRequest.h"
+#include "eero/AuthenticatedRequest.h"
 
 #include <QSettings>
 #include <QtNetwork/QNetworkAccessManager>
@@ -14,15 +14,13 @@ void PushDeviceService::sendRequest_impl()
     return;
   }
 
-  Eero::PushDeviceRequest req;
-
   QJsonDocument json;
   QJsonObject body;
   body["deviceUUID"] = uuid;
-  body["fcmRegistrationToken"] = "#";  // This is used for push notifications on the mobile app. Not used.
+  body["fcmRegistrationToken"] = "#";
   json.setObject(body);
 
-  m_reply = m_networkManager->post(req, json.toJson());
+  m_reply = m_networkManager->post(Eero::pushDeviceRequest(), json.toJson());
 }
 
 bool PushDeviceService::processReply_impl()

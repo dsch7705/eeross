@@ -1,6 +1,6 @@
 #include "LoginService.h"
 
-#include "eero/LoginRequest.h"
+#include "eero/AuthenticatedRequest.h"
 
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -16,14 +16,12 @@ void LoginService::setLogin(const QString& login)
 
 void LoginService::sendRequest_impl()
 {
-  Eero::LoginRequest req;
-
   QJsonDocument json;
   QJsonObject body;
   body["login"] = m_login;
   json.setObject(body);
 
-  m_reply = m_networkManager->post(req, json.toJson());
+  m_reply = m_networkManager->post(Eero::loginRequest(), json.toJson());
 }
 
 bool LoginService::processReply_impl()

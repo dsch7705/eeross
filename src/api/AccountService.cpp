@@ -1,7 +1,7 @@
 #include "AccountService.h"
 #include "../Application.h"
 
-#include "eero/AccountRequest.h"
+#include "eero/AuthenticatedRequest.h"
 
 #include "../ui/model/AccountModel.h"
 
@@ -12,8 +12,7 @@
 
 void AccountService::sendRequest_impl()
 {
-  Eero::AccountRequest req;
-  m_reply = m_networkManager->get(req);
+  m_reply = m_networkManager->get(Eero::accountRequest());
 }
 
 bool AccountService::processReply_impl()
