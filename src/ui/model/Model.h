@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QObject>
+#include "Singleton.h"
 
 class ModelBase : public QObject {
   Q_OBJECT
@@ -16,7 +17,7 @@ template <typename T>
 struct ModelData;
 
 template <typename T>
-class Model : public ModelBase {
+class Model : public ModelBase, public Singleton<Model<T>> {
  public:
   explicit Model(QObject* parent = nullptr) {}
 

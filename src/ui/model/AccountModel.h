@@ -12,7 +12,7 @@ struct ModelData<AccountModel> {
   QString email;
 };
 
-class AccountModel : public Model<AccountModel>, public Singleton<AccountModel> {
+class AccountModel : public Model<AccountModel> {
  public:
   explicit AccountModel(QObject* parent = nullptr) : Model<AccountModel>(parent) {}
 };

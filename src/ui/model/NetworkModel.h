@@ -10,7 +10,7 @@ struct ModelData<NetworkModel> {
   QString current_network;
 };
 
-class NetworkModel : public Model<NetworkModel>, public Singleton<NetworkModel> {
+class NetworkModel : public Model<NetworkModel> {
  public:
   explicit NetworkModel(QObject* parent = nullptr) : Model<NetworkModel>(parent) {}
 };
