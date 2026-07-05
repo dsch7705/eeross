@@ -41,7 +41,12 @@ bool AccountService::processReply_impl()
     qCritical() << jsonAbsentOf("value");
     return false;
   }
-  QString phone = phoneObj.value("value").toString();
+  QString national_number = phoneObj.value("national_number").toString();
+  QString phone = QStringLiteral("%1 (%2)-%3-%4")
+                      .arg(phoneObj.value("country_code").toString())
+                      .arg(national_number.left(3))
+                      .arg(national_number.mid(3, 3))
+                      .arg(national_number.mid(6));
 
   // Email
   if (!dataObj.contains("email")) {
