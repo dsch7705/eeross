@@ -3,7 +3,7 @@
 
 #include "api/eero/LogoutService.h"
 
-#include "../model/AccountModel.h"
+#include "ui/model/AccountModel.h"
 
 AccountView::AccountView(QWidget* parent) : ui(new Ui::AccountView)
 {
@@ -16,9 +16,10 @@ AccountView::AccountView(QWidget* parent) : ui(new Ui::AccountView)
 
 void AccountView::updateView()
 {
-  ui->nameLabel->setText(AccountModel::instance()->name());
-  ui->phoneLabel->setText(AccountModel::instance()->phone());
-  ui->emailLabel->setText(AccountModel::instance()->email());
+  auto modelData = AccountModel::instance()->data();
+  ui->nameLabel->setText(modelData.name);
+  ui->phoneLabel->setText(modelData.phone);
+  ui->emailLabel->setText(modelData.email);
 }
 
 void AccountView::onLogoutPressed()

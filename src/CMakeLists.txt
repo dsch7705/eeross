@@ -27,8 +27,8 @@ set(CLIENT_UI
   ui/view/NetworkView.h
   
   ui/model/Model.h
-  ui/model/AccountModel.cpp
-  ui/model/AccountModel.h)
+  ui/model/AccountModel.h
+  ui/model/NetworkModel.h)
 
 set(EERO_API
   api/eero/Request.cpp

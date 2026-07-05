@@ -61,7 +61,8 @@ bool AccountService::processReply_impl()
   }
   QString email = emailObj.value("value").toString();
 
-  AccountModel::instance()->updateModel(name, phone, email);
+  ModelData<AccountModel> modelData{.name = name, .phone = phone, .email = email};
+  AccountModel::instance()->updateModel(modelData);
 
   // Update the login status
   Application::instance()->updateLoginStatus(Application::LoggedIn);

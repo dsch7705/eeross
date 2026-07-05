@@ -32,8 +32,8 @@ class Application : public QApplication {
 
   QSharedPointer<QNetworkAccessManager> networkManager() const;
 
-  const QString& uuid() { return m_uuid; }
-  const QString& userToken() { return m_userToken; }
+  const QString& uuid() const { return m_uuid; }
+  const QString& userToken() const { return m_userToken; }
 
  signals:
   void loginDialogReady();
