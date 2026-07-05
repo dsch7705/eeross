@@ -1,7 +1,7 @@
 #include "AccountView.h"
 #include "ui_AccountView.h"
 
-#include "../../api/LogoutService.h"
+#include "api/eero/LogoutService.h"
 
 #include "../model/AccountModel.h"
 

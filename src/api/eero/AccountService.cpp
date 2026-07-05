@@ -1,9 +1,9 @@
 #include "AccountService.h"
-#include "../Application.h"
+#include "Application.h"
 
-#include "eero/AuthenticatedRequest.h"
+#include "api/eero/AuthenticatedRequest.h"
 
-#include "../ui/model/AccountModel.h"
+#include "ui/model/AccountModel.h"
 
 #include <QJsonDocument>
 #include <QJsonObject>

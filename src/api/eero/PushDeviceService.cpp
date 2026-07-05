@@ -1,14 +1,15 @@
 #include "PushDeviceService.h"
 
-#include "eero/AuthenticatedRequest.h"
+#include "Application.h"
+
+#include "api/eero/AuthenticatedRequest.h"
 
 #include <QSettings>
 #include <QtNetwork/QNetworkAccessManager>
 
 void PushDeviceService::sendRequest_impl()
 {
-  QSettings settings;
-  QString uuid = settings.value("eero/uuid").toString();
+  auto uuid = Application::instance()->uuid();
   if (uuid.isEmpty()) {
     qDebug() << "UUID is empty! not pushing device to server.";
     return;

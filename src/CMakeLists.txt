@@ -2,8 +2,9 @@ set(CLIENT_LOGIC
   main.cpp
   Application.cpp
   Application.h
-  Singleton.h
-  )
+  Keychain.cpp
+  Keychain.h
+  Singleton.h)
 
 set(CLIENT_UI
   ui/LoginDialog.ui
@@ -33,24 +34,24 @@ set(EERO_API
   api/eero/AuthenticatedRequest.cpp
   api/eero/AuthenticatedRequest.h
   
-  api/Service.cpp
-  api/Service.h
-  api/AccountService.cpp
-  api/AccountService.h
-  api/LoginService.cpp
-  api/LoginService.h
-  api/LoginVerifyService.cpp
-  api/LoginVerifyService.h
-  api/LogoutService.cpp
-  api/LogoutService.h
-  api/PushDeviceService.h
-  api/PushDeviceService.cpp)
+  api/eero/Service.cpp
+  api/eero/Service.h
+  api/eero/AccountService.cpp
+  api/eero/AccountService.h
+  api/eero/LoginService.cpp
+  api/eero/LoginService.h
+  api/eero/LoginVerifyService.cpp
+  api/eero/LoginVerifyService.h
+  api/eero/LogoutService.cpp
+  api/eero/LogoutService.h
+  api/eero/PushDeviceService.h
+  api/eero/PushDeviceService.cpp)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
 add_executable(eero-client ${CLIENT_LOGIC} ${CLIENT_UI} ${EERO_API})
-target_link_libraries(eero-client PRIVATE Qt6::Core Qt6::Widgets Qt6::Network)
-target_include_directories(eero-client PRIVATE ${CMAKE_SOURCE_DIR}/include)
+target_link_libraries(eero-client PRIVATE Qt6::Core Qt6::Widgets Qt6::Network Qt6Keychain::Qt6Keychain)
+target_include_directories(eero-client PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 
 if(ASAN)
   target_compile_options(eero-client PRIVATE -fsanitize=address)

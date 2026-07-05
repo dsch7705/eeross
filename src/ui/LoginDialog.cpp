@@ -1,11 +1,11 @@
 #include "LoginDialog.h"
 #include "ui_LoginDialog.h"
 
-#include "../Application.h"
+#include "Application.h"
 
-#include "../api/LoginService.h"
-#include "../api/LoginVerifyService.h"
-#include "../api/PushDeviceService.h"
+#include "api/eero/LoginService.h"
+#include "api/eero/LoginVerifyService.h"
+#include "api/eero/PushDeviceService.h"
 
 #include <QIntValidator>
 #include <QTimer>

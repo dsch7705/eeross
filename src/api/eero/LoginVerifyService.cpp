@@ -1,7 +1,7 @@
 #include "LoginVerifyService.h"
 #include "AccountService.h"
 
-#include "eero/AuthenticatedRequest.h"
+#include "api/eero/AuthenticatedRequest.h"
 
 #include <QJsonDocument>
 #include <QJsonObject>

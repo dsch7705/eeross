@@ -13,6 +13,7 @@ class Application : public QApplication {
 
  public:
   static Application* instance();
+  inline static const QString service_string = "eero-client";
 
   Application(int argc, char** argv);
 
@@ -31,6 +32,9 @@ class Application : public QApplication {
 
   QSharedPointer<QNetworkAccessManager> networkManager() const;
 
+  const QString& uuid() { return m_uuid; }
+  const QString& userToken() { return m_userToken; }
+
  signals:
   void loginDialogReady();
 
@@ -46,4 +50,7 @@ class Application : public QApplication {
   QSharedPointer<QNetworkAccessManager> m_networkManager;
 
   LoginStatus m_loginStatus = LoggedOut;
+
+  QString m_uuid;
+  QString m_userToken;
 };

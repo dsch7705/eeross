@@ -1,10 +1,13 @@
 #include "Application.h"
+#include "Keychain.h"
 
-#include "api/AccountService.h"
+#include "api/eero/AccountService.h"
+#include "api/eero/LoginService.h"
 
 #include "ui/LoginDialog.h"
 #include "ui/MainWindow.h"
 
+#include <qt6keychain/keychain.h>
 #include <QRegularExpression>
 #include <QSettings>
 #include <QUuid>
@@ -21,14 +24,33 @@ Application::Application(int argc, char** argv) : QApplication(argc, argv)
 {
   m_networkManager = QSharedPointer<QNetworkAccessManager>::create();
 
-  QSettings settings;
-  QString uuid = settings.value("eero/uuid").toString();
-  if (uuid.isEmpty()) {
-    uuid = QUuid::createUuid().toString();
-    uuid.replace(QRegularExpression("[{}]"), "");
-    uuid = uuid.toUpper();
-    settings.setValue("eero/uuid", uuid);
+  // Generate and store a UUID if one does not already exist
+  {
+    auto kc_r = new Keychain;
+    connect(kc_r, &Keychain::keyRestored, [this](auto key, auto value) { m_uuid = value; });
+
+    connect(kc_r, &Keychain::error, [] {
+      auto uuid = QUuid::createUuid().toString().replace(QRegularExpression("[{}]"), "").toUpper();
+
+      auto kc_uuid_w = new Keychain;
+      kc_uuid_w->writeKey("uuid", uuid);
+    });
+    kc_r->readKey("uuid");
   }
+
+  // Restore userToken
+  {
+    auto kc = new Keychain;
+    connect(kc, &Keychain::keyRestored, [this](auto key, auto value) {
+      m_userToken = value;
+      AccountService::instance()->sendRequest();
+    });
+    kc->readKey("userToken");
+  }
+  connect(LoginService::instance(), &LoginService::loginChanged, [this](auto token) {
+    m_userToken = token;
+    AccountService::instance()->sendRequest();
+  });
 }
 
 MainWindow* Application::showMainWindow(bool minimized)
@@ -49,7 +71,6 @@ MainWindow* Application::showMainWindow(bool minimized)
     }
   }
 
-  AccountService::instance()->sendRequest();
   return m_mainWindow;
 }
 

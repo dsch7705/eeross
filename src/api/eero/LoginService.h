@@ -8,6 +8,9 @@ class LoginService : public Service, public Singleton<LoginService> {
  public:
   void setLogin(const QString& login);
 
+ Q_SIGNALS:
+  void loginChanged(const QString& userToken);
+
  private:
   void sendRequest_impl() override;
   bool processReply_impl() override;

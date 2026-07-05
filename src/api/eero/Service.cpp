@@ -1,6 +1,6 @@
 #include "Service.h"
 
-#include "../Application.h"
+#include "Application.h"
 
 #include <QMetaEnum>
 #include <QtNetwork/QNetworkReply>

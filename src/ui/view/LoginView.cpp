@@ -1,8 +1,8 @@
 #include "LoginView.h"
 #include "ui_LoginView.h"
 
-#include "../../Application.h"
-#include "../../api/AccountService.h"
+#include "Application.h"
+#include "api/eero/AccountService.h"
 
 LoginView::LoginView(QWidget* parent) : QWidget(parent), ui(new Ui::LoginView)
 {

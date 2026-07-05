@@ -1,6 +1,8 @@
 #include "LoginService.h"
 
-#include "eero/AuthenticatedRequest.h"
+#include "Keychain.h"
+
+#include "api/eero/AuthenticatedRequest.h"
 
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -38,7 +40,11 @@ bool LoginService::processReply_impl()
   }
   QString userToken = dataObj.value("user_token").toString();
 
-  QSettings settings;
-  settings.setValue("eero/userToken", userToken);
+  auto kc = new Keychain;
+  QObject::connect(kc, &Keychain::keyStored, [this, userToken] { emit loginChanged(userToken); });
+  kc->writeKey("userToken", userToken);
+
+  // QSettings settings;
+  // settings.setValue("eero/userToken", userToken);
   return true;
 }

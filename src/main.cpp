@@ -47,7 +47,7 @@ void messageHandler(QtMsgType type, const QMessageLogContext& ctx, const QString
   const char* func = ctx.function;
   int line = ctx.line;
 
-  QString output = QString("%1[%2]%3: \"%4\" in %5%6%7 at %8%9:%10%11")
+  QString output = QString("%1[%2]%3: %4 in %5%6%7 at %8%9:%10%11")
                        .arg(typeColor)
                        .arg(typeStr)
                        .arg(resetColor)
@@ -77,6 +77,5 @@ int main(int argc, char** argv)
 
   Application app(argc, argv);
   app.showMainWindow(false);
-
   return app.exec();
 }
