@@ -17,13 +17,6 @@
    <item>
     <layout class="QVBoxLayout" name="verticalLayout">
      <item>
-      <widget class="QPushButton" name="accountButton">
-       <property name="text">
-        <string>Account</string>
-       </property>
-      </widget>
-     </item>
-     <item>
       <widget class="QPushButton" name="networksButton">
        <property name="text">
         <string>Networks</string>
@@ -31,9 +24,16 @@
       </widget>
      </item>
      <item>
+      <widget class="QPushButton" name="accountButton">
+       <property name="text">
+        <string>Account</string>
+       </property>
+      </widget>
+     </item>
+     <item>
       <spacer name="verticalSpacer">
        <property name="orientation">
-        <enum>Qt::Vertical</enum>
+        <enum>Qt::Orientation::Vertical</enum>
        </property>
        <property name="sizeHint" stdset="0">
         <size>
@@ -48,10 +48,10 @@
    <item>
     <widget class="QFrame" name="vSeparator">
      <property name="frameShape">
-      <enum>QFrame::VLine</enum>
+      <enum>QFrame::Shape::VLine</enum>
      </property>
      <property name="frameShadow">
-      <enum>QFrame::Raised</enum>
+      <enum>QFrame::Shadow::Raised</enum>
      </property>
     </widget>
    </item>

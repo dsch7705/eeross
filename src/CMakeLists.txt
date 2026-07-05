@@ -23,6 +23,8 @@ set(CLIENT_UI
   ui/view/MainView.h
   ui/view/AccountView.cpp
   ui/view/AccountView.h
+  ui/view/NetworkView.cpp
+  ui/view/NetworkView.h
   
   ui/model/Model.h
   ui/model/AccountModel.cpp
