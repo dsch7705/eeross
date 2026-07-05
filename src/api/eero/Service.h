@@ -30,7 +30,7 @@ class Service : public QObject {
   virtual bool processReply_impl() = 0;
   virtual void sendRequest_impl() = 0;
 
-  QString jsonAbsentOf(const QString& value);
+  bool checkJsonFor(const QJsonObject& obj, const QString& value) const;
 
  protected slots:
   void processReply();

@@ -54,7 +54,12 @@ void Service::onProcessingDone()
   m_reply->deleteLater();
 }
 
-QString Service::jsonAbsentOf(const QString& value)
+bool Service::checkJsonFor(const QJsonObject& obj, const QString& value) const
 {
-  return QString("JSON is absent of %1").arg(value);
+  if (!obj.contains(value)) {
+    qCritical() << QStringLiteral("JSON is absent of %1").arg(value);
+    return false;
+  }
+
+  return true;
 }

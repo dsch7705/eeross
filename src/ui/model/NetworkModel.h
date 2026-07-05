@@ -7,7 +7,7 @@ class NetworkModel;
 
 template <>
 struct ModelData<NetworkModel> {
-  QString current_network;
+  std::vector<std::pair<QString, QString>> name_endpoint_pairs;
 };
 
 class NetworkModel : public Model<NetworkModel> {

@@ -28,14 +28,12 @@ void LoginService::sendRequest_impl()
 
 bool LoginService::processReply_impl()
 {
-  if (!m_replyJson.contains("data")) {
-    qCritical() << jsonAbsentOf("data");
+  if (!checkJsonFor(m_replyJson, "data")) {
     return false;
   }
   QJsonObject dataObj = m_replyJson.value("data").toObject();
 
-  if (!dataObj.contains("user_token")) {
-    qCritical() << jsonAbsentOf("user_token");
+  if (!checkJsonFor(dataObj, "user_token")) {
     return false;
   }
   QString userToken = dataObj.value("user_token").toString();
@@ -44,7 +42,5 @@ bool LoginService::processReply_impl()
   QObject::connect(kc, &Keychain::keyStored, [this, userToken] { emit loginChanged(userToken); });
   kc->writeKey("userToken", userToken);
 
-  // QSettings settings;
-  // settings.setValue("eero/userToken", userToken);
   return true;
 }

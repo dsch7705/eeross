@@ -6,9 +6,16 @@
 NetworkView::NetworkView(QWidget* parent) : View(parent), ui(new Ui::NetworkView)
 {
   ui->setupUi(this);
+
+  connect(NetworkModel::instance(), &NetworkModel::modelChanged, this, &NetworkView::updateView);
 }
 
 void NetworkView::updateView()
 {
   auto modelData = NetworkModel::instance()->data();
+  ui->currentNetworkComboBox->clear();
+  for (const auto& [name, url] : modelData.name_endpoint_pairs) {
+    ui->currentNetworkComboBox->addItem(name, url);
+    qDebug() << url;
+  }
 }
