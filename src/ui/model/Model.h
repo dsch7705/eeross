@@ -29,5 +29,5 @@ class Model : public ModelBase, public Singleton<Model<T>> {
   const ModelData<T>& data() const { return m_data; }
 
  protected:
-  ModelData<T> m_data;
+  ModelData<T> m_data{};
 };

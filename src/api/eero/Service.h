@@ -13,7 +13,7 @@ class Service : public QObject {
   Q_OBJECT
 
  public:
-  Service();
+  explicit Service(QObject* parent = nullptr);
 
  public slots:
   void sendRequest();

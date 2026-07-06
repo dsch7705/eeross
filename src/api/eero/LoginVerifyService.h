@@ -6,6 +6,8 @@ class LoginVerifyService : public Service, public Singleton<LoginVerifyService> 
   Q_OBJECT
 
  public:
+  LoginVerifyService(QObject* parent = nullptr) : Service(parent) {}
+
   void setPasscode(const QString& passcode);
 
  private:

@@ -47,7 +47,9 @@ set(EERO_API
   api/eero/LogoutService.cpp
   api/eero/LogoutService.h
   api/eero/PushDeviceService.h
-  api/eero/PushDeviceService.cpp)
+  api/eero/PushDeviceService.cpp
+  api/eero/NetworkService.h
+  api/eero/NetworkService.cpp)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 

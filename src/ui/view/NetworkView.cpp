@@ -1,6 +1,7 @@
 #include "NetworkView.h"
 #include "ui_NetworkView.h"
 
+#include "api/eero/NetworkService.h"
 #include "ui/model/NetworkModel.h"
 
 NetworkView::NetworkView(QWidget* parent) : View(parent), ui(new Ui::NetworkView)
@@ -8,6 +9,10 @@ NetworkView::NetworkView(QWidget* parent) : View(parent), ui(new Ui::NetworkView
   ui->setupUi(this);
 
   connect(NetworkModel::instance(), &NetworkModel::modelChanged, this, &NetworkView::updateView);
+
+  connect(ui->currentNetworkComboBox, &QComboBox::currentIndexChanged, [] {
+    //
+  });
 }
 
 void NetworkView::updateView()

@@ -12,6 +12,9 @@ class NetworkView : public View {
  public:
   explicit NetworkView(QWidget* parent = nullptr);
 
+ signals:
+  void currentChanged(int idx);
+
  private:
   void updateView() override;
 

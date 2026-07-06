@@ -5,7 +5,7 @@
 #include <QMetaEnum>
 #include <QtNetwork/QNetworkReply>
 
-Service::Service()
+Service::Service(QObject* parent) : QObject(parent)
 {
   m_networkManager = Application::instance()->networkManager();
 }
