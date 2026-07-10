@@ -7,13 +7,13 @@ namespace Ui {
 class MainView;
 }
 
-class MainView : public View {
+class MainView : public View<MainView> {
   Q_OBJECT
 
  public:
   explicit MainView(QWidget* parent = nullptr);
 
-  void updateView() override {}
+  void updateView_impl() {}
 
  private:
   Ui::MainView* ui;

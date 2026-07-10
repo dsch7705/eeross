@@ -1,12 +1,19 @@
 #pragma once
 
 #include <QWidget>
+#include "Singleton.h"
 
-class View : public QWidget {
+class ViewBase : public QWidget {
   Q_OBJECT
 
  public:
-  explicit View(QWidget* parent = nullptr) : QWidget(parent) {}
+  explicit ViewBase(QWidget* parent = nullptr) : QWidget(parent) {}
+};
 
-  virtual void updateView() = 0;
+template <typename T>
+class View : public ViewBase, public Singleton<View<T>> {
+ public:
+  explicit View(QWidget* parent = nullptr) : ViewBase(parent) {}
+
+  void updateView() { static_cast<T*>(this)->updateView_impl(); }
 };

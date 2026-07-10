@@ -15,7 +15,7 @@ NetworkView::NetworkView(QWidget* parent) : View(parent), ui(new Ui::NetworkView
   });
 }
 
-void NetworkView::updateView()
+void NetworkView::updateView_impl()
 {
   auto modelData = NetworkModel::instance()->data();
   ui->currentNetworkComboBox->clear();

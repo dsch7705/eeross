@@ -6,13 +6,13 @@ namespace Ui {
 class LoginView;
 }
 
-class LoginView : public View {
+class LoginView : public View<LoginView> {
   Q_OBJECT
 
  public:
   explicit LoginView(QWidget* parent = nullptr);
 
-  void updateView() {}
+  void updateView_impl() {}
 
  private slots:
   void onLoginButtonPressed();

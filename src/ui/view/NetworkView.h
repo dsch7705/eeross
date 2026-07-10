@@ -6,13 +6,13 @@ namespace Ui {
 class NetworkView;
 }
 
-class NetworkView : public View {
+class NetworkView : public View<NetworkView> {
   Q_OBJECT
 
  public:
   explicit NetworkView(QWidget* parent = nullptr);
 
-  void updateView() override;
+  void updateView_impl();
 
  signals:
   void currentChanged(int idx);

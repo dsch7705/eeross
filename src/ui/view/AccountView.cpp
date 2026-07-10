@@ -14,7 +14,7 @@ AccountView::AccountView(QWidget* parent) : ui(new Ui::AccountView)
   connect(ui->logoutButton, &QPushButton::pressed, this, &AccountView::onLogoutPressed);
 }
 
-void AccountView::updateView()
+void AccountView::updateView_impl()
 {
   auto modelData = AccountModel::instance()->data();
   ui->nameLabel->setText(modelData.name);

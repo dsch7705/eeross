@@ -6,14 +6,13 @@ namespace Ui {
 class AccountView;
 }
 
-class AccountView : public View {
+class AccountView : public View<AccountView> {
   Q_OBJECT
 
  public:
   explicit AccountView(QWidget* parent = nullptr);
 
- private:
-  void updateView() override;
+  void updateView_impl();
 
  private slots:
   void onLogoutPressed();
