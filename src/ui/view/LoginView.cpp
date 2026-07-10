@@ -4,7 +4,7 @@
 #include "Application.h"
 #include "api/eero/AccountService.h"
 
-LoginView::LoginView(QWidget* parent) : QWidget(parent), ui(new Ui::LoginView)
+LoginView::LoginView(QWidget* parent) : View(parent), ui(new Ui::LoginView)
 {
   ui->setupUi(this);
 

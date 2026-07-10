@@ -5,7 +5,7 @@
 
 #include "AccountView.h"
 
-MainView::MainView(QWidget* parent) : QWidget(parent), ui(new Ui::MainView)
+MainView::MainView(QWidget* parent) : View(parent), ui(new Ui::MainView)
 {
   ui->setupUi(this);
 

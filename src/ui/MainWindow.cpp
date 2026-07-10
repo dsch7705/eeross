@@ -11,7 +11,7 @@
 MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent)
 {
   resize(800, 600);
-  setWindowTitle("eero Client");
+  setWindowTitle("eeross - OSS eero client");
 
   m_centralWidget = new QStackedWidget(this);
 
