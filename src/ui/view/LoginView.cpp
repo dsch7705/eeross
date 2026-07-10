@@ -21,7 +21,7 @@ void LoginView::onLoginButtonPressed()
 
 void LoginView::onAccountServiceStarted()
 {
-  ui->label->setText("Checking credentials...");
+  ui->label->setText("Logging in...");
   ui->loginButton->setVisible(false);
 }
 void LoginView::onAccountServiceFinished()
